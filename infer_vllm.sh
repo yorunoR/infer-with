@@ -39,13 +39,17 @@ docker run --runtime nvidia --gpus all \
     -e HUGGING_FACE_HUB_TOKEN=$HF_TOKEN \
     -p 4000:8000 \
     --ipc=host \
-    vllm/vllm-openai:v0.8.4 \
+    vllm/vllm-openai:v0.34.0 \
     --model $model \
-    --max-model-len 4096 \
-    --tensor-parallel-size 4 \
-    --gpu-memory-utilization 0.84 \
+    --max-model-len 32768 \
+    --tensor-parallel-size 2 \
+    --gpu-memory-utilization 0.94 \
     --kv-cache-dtype fp8 \
+    --enable-auto-tool-choice \
+    --tool-call-parser qwen3_coder \
+    --reasoning-parser qwen3 \
     --trust-remote-code
+    # --quantization fp8 \
 
   # --chat-template ./templates/calm2-chat.jinja
   # --chat-template ./templates/qwen.jinja
