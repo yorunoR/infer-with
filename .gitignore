@@ -5,5 +5,7 @@
 !/outputs/.gitkeep
 /data/modules/*
 /data/datasets/*
+/data/xet/*
+/data/.agent_harnesses.json
 /gguf/*
 .aider.*
