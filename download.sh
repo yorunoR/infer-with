@@ -48,7 +48,10 @@ export HF_HUB_ENABLE_HF_TRANSFER=1
 # model=google/gemma-3-12b-it
 # model=Qwen/Qwen2.5-VL-32B-Instruct
 # model=Qwen/Qwen2.5-14B-Instruct
-model=Qwen/Qwen2.5-VL-7B-Instruct
+# model=Qwen/Qwen2.5-VL-7B-Instruct
+# model=Qwen/Qwen3.5-9B
+# model=openbmb/MiniCPM5-15B-A2.5B
+model=allenai/SERA-14B
 
 huggingface-cli download --resume-download $model
 

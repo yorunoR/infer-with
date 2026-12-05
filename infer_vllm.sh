@@ -29,7 +29,10 @@
 # model=cyberagent/calm3-22b-chat
 # model=Qwen/Qwen2-VL-7B-Instruct
 # model=google/paligemma2-10b-ft-docci-448
-model=google/gemma-3-12b-it
+# model=google/gemma-3-12b-it
+# model=Qwen/Qwen3.5-9B
+# model=openbmb/MiniCPM5-15B-A2.5B
+model=allenai/SERA-14B
 
 volume=$PWD/data
 
@@ -44,12 +47,11 @@ docker run --runtime nvidia --gpus all \
     --max-model-len 32768 \
     --tensor-parallel-size 2 \
     --gpu-memory-utilization 0.94 \
+    --quantization fp8 \
     --kv-cache-dtype fp8 \
     --enable-auto-tool-choice \
-    --tool-call-parser qwen3_coder \
-    --reasoning-parser qwen3 \
+    --tool-call-parser hermes \
     --trust-remote-code
-    # --quantization fp8 \
 
   # --chat-template ./templates/calm2-chat.jinja
   # --chat-template ./templates/qwen.jinja
